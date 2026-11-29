@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#087f65">
+<meta name="description" content="Creative Zone — শিক্ষামূলক খাতা, বই ও প্র্যাকটিক্যাল সামগ্রী">
+<title>Creative Zone | Books & Practical Notebooks</title>
+<style>
+:root{--green:#078b68;--green2:#08765d;--navy:#102c4c;--ink:#182235;--muted:#687386;--bg:#f4f7fb;--card:#fff;--line:#e4e9f0;--soft:#e5f5ef;--gold:#f2b544;--danger:#c0392b;--shadow:0 8px 24px #14243a0d}
+body.dark{--ink:#edf3fb;--muted:#aab6c7;--bg:#101827;--card:#182437;--line:#2a3a50;--soft:#173d36;--shadow:0 8px 24px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:86px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}.top{min-height:70px;display:flex;align-items:center;gap:12px}
+.logo-img{display:block;width:48px;height:48px;max-width:48px;max-height:48px;object-fit:contain;flex:0 0 48px}.logo{font-size:21px;line-height:1.1;font-weight:950;color:var(--green);white-space:nowrap;letter-spacing:-.5px}.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:750;margin-top:5px}
+.search{flex:1;max-width:450px;margin-left:auto}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green)}textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:white;font-weight:800}.btn.secondary{background:var(--soft);color:var(--green)}.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fdecea;color:var(--danger)}.btn.small{padding:7px 10px;font-size:13px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:10px}
+.hero{position:relative;margin:20px auto;background:linear-gradient(112deg,#092d52,#087c68 68%,#e8b43c);color:#fff;border-radius:22px;padding:30px;min-height:195px;display:flex;align-items:center;justify-content:space-between;gap:18px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.hero-content,.hero .art{position:relative;z-index:1}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.25;margin:8px 0 10px}.hero p{margin:0;color:#e4fff6;max-width:600px}.hero .art{font-size:78px;white-space:nowrap}.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:30px;padding:6px 12px;font-size:13px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 14px}.sectionhead h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 14px}.chip.active{background:var(--soft);color:var(--green);border-color:#a9ddcc}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.productpic{height:160px;background:linear-gradient(135deg,#e7f4ef,#fff0d6);display:grid;place-items:center;font-size:60px;overflow:hidden}.productpic img{width:100%;height:100%;object-fit:cover}.info{padding:13px}.info h3{font-size:15px;line-height:1.45;margin:0 0 6px}.price{font-size:19px;font-weight:900;color:var(--green);margin:8px 0}.cardactions{display:flex;gap:7px}.cardactions button{flex:1}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.feature{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}.feature b{display:block;margin:5px 0}.feature span{font-size:24px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #14243a0c}.navitem{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:4px}.navitem .ico{font-size:23px;line-height:1.2}.navitem.active{color:var(--green);font-weight:850}
+.page{display:none;padding-top:15px}.page.active{display:block}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}.listline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.listline:last-child{border:0}
+.overlay{position:fixed;inset:0;background:#10182899;z-index:30;display:none;overflow:auto;padding:18px}.modal{background:var(--card);color:var(--ink);border-radius:18px;max-width:620px;margin:25px auto;padding:18px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalhead h2{font-size:20px;margin:0}.close{border:0;background:var(--soft);color:var(--ink);border-radius:9px;padding:8px 11px}
+.producthero{display:grid;grid-template-columns:1fr 1fr;gap:18px}.producthero .productpic{height:260px;border-radius:14px}.sample{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;line-height:1.7}
+.stars{color:#e7a52c;letter-spacing:2px}.ratingline{display:flex;align-items:center;gap:6px;margin:7px 0;font-size:13px}.ratingline .stars{font-size:15px}.ratingline .muted{font-size:12px}.status{display:inline-block;background:var(--soft);color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:800}
+footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:23px}.hero .art{font-size:58px}}
+@media(max-width:520px){.wrap{padding:0 12px}.top{flex-wrap:wrap;padding:9px 0}.logo{font-size:18px}.search{order:4;flex-basis:100%;max-width:none}.hero{margin:14px auto;padding:20px;min-height:160px}.hero .art{font-size:45px}.grid{gap:10px}.productpic{height:125px}.info{padding:10px}.features{grid-template-columns:1fr}.two,.producthero{grid-template-columns:1fr}.producthero .productpic{height:210px}.sectionhead h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <img id="siteLogo" class="logo-img" alt="Creative Zone logo"><div class="logo" id="textLogo">CREATIVE ZONE<small>LEARN • CREATE • GROW</small></div>
+ <div class="search"><input id="search" placeholder="খাতা বা বই খুঁজুন..." aria-label="পণ্য খুঁজুন"></div>
+ <button class="iconbtn" onclick="toggleTheme()" title="Dark mode">🌙</button>
+ <button class="iconbtn" onclick="toggleLanguage()" id="langBtn">EN</button>
+</div></header>
+
+<main class="wrap">
+<section id="homePage" class="page active">
+ <div class="hero" id="homeHero"><img id="heroImage" class="hero-bg" alt="Home banner"><div class="hero-content"><span class="tag">শিক্ষার্থীদের জন্য বিশেষ সংগ্রহ</span><h1>পড়াশোনার সঙ্গী,<br>Creative Zone-এর সাথে</h1><p>SSC ও HSC শিক্ষার্থীদের জন্য প্র্যাকটিক্যাল খাতা, বই এবং প্রয়োজনীয় শিক্ষা উপকরণ।</p></div><div class="art" id="heroArt">📚✏️</div></div>
+ <div class="sectionhead"><h2>সকল পণ্য</h2><span class="muted" id="resultCount"></span></div>
+ <div class="filters" id="filters"></div><section class="grid" id="products"></section>
+ <section class="features"><div class="feature"><span>📖</span><b>শিক্ষামূলক সংগ্রহ</b><div class="muted">খাতা ও বই এক জায়গায়</div></div><div class="feature"><span>💬</span><b>সহজ অর্ডার</b><div class="muted">WhatsApp-এ অর্ডার পাঠান</div></div><div class="feature"><span>🎓</span><b>শিক্ষার্থীবান্ধব</b><div class="muted">পড়াশোনার প্রয়োজনীয় সামগ্রী</div></div></section>
+
+ <section class="panel" id="paymentInfo">
+  <div class="sectionhead"><h2>💳 পেমেন্ট পদ্ধতি</h2></div>
+  <p class="muted">Creative Zone-এ অর্ডার কনফার্ম করার জন্য নিচের পেমেন্ট মাধ্যমগুলো ব্যবহার করা যাবে।</p>
+  <div class="two">
+   <div class="feature"><b>📱 bKash</b><div class="muted">Personal / Merchant payment — পেমেন্ট করার আগে WhatsApp Support থেকে সঠিক নম্বর ও Payment Reference জেনে নিন।</div></div>
+   <div class="feature"><b>📲 Nagad</b><div class="muted">Send Money / Merchant Payment — পেমেন্ট করার আগে WhatsApp Support থেকে সঠিক নম্বর ও Payment Reference জেনে নিন।</div></div>
+   <div class="feature"><b>₿ Binance</b><div class="muted">সমর্থিত Binance Pay / ক্রিপ্টো পেমেন্টের বিবরণ ও সঠিক Pay ID Support থেকে নিশ্চিত করে নিন।</div></div>
+  </div>
+  <p class="muted">সতর্কতা: পেমেন্ট নম্বর, Binance Pay ID, পরিমাণ ও রেফারেন্স নিশ্চিত না করে টাকা পাঠাবেন না। পেমেন্ট সম্পন্ন হলে Transaction ID/প্রমাণ WhatsApp Support-এ পাঠান।</p>
+  <button class="btn secondary" onclick="contactSupport()">পেমেন্ট তথ্য জানতে WhatsApp Support</button>
+ </section>
+ <section class="panel" id="privacyPolicy">
+  <div class="sectionhead"><h2>🔒 Privacy Policy</h2></div>
+  <p>Creative Zone আপনার অর্ডার সম্পন্ন ও গ্রাহক সহায়তার জন্য প্রয়োজনীয় তথ্য—যেমন নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা, অর্ডারের বিবরণ এবং রিভিউ—ব্যবহার করে।</p>
+  <ul>
+   <li>এই সংস্করণে পণ্য, কার্ট, অ্যাকাউন্ট, অর্ডার ও রিভিউয়ের ডেটা আপনার ব্যবহৃত ব্রাউজারের localStorage-এ রাখা হয়। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক হয় না।</li>
+   <li>WhatsApp-এ অর্ডার পাঠালে আপনার নির্বাচিত তথ্য WhatsApp-এর মাধ্যমে দোকানে পাঠানো হয়; WhatsApp-এর নিজস্ব Privacy Policy প্রযোজ্য।</li>
+   <li>অর্ডার ও সাপোর্ট পরিচালনার প্রয়োজন ছাড়া গ্রাহকের তথ্য প্রকাশ বা বিক্রির উদ্দেশ্যে ব্যবহার করা উচিত নয়।</li>
+   <li>ব্রাউজারের ডেটা মুছে ফেললে এই ডিভাইসে সংরক্ষিত তথ্য হারাতে পারে।</li>
+   <li>তথ্য সংশোধন বা মুছে ফেলার অনুরোধের জন্য WhatsApp Support-এ যোগাযোগ করুন।</li>
+  </ul>
+  <p class="muted">এই নীতিটি বর্তমান browser-local demo সংস্করণের জন্য। Cloud database চালু হলে সংরক্ষণ, retention ও security practice অনুযায়ী নীতিটি হালনাগাদ করতে হবে।</p>
+ </section>
+
+</section>
+
+<section id="cartPage" class="page">
+ <div class="sectionhead"><h2>🛒 তোমার কার্ট</h2><span class="muted" id="cartCount"></span></div>
+ <div class="panel" id="cartItems"></div>
+ <div class="panel"><div class="between"><b>মোট</b><strong class="price" id="cartTotal">৳০</strong></div>
+  <div class="field"><label>তোমার নাম</label><input id="orderName" placeholder="নাম লিখুন"></div>
+  <div class="field"><label>মোবাইল নম্বর</label><input id="orderPhone" placeholder="018*******" inputmode="tel"></div>
+  <div class="field"><label>ডেলিভারি ঠিকানা</label><textarea id="orderAddress" placeholder="সম্পূর্ণ ঠিকানা লিখুন"></textarea></div>
+  <button class="btn" style="width:100%" onclick="checkout()">WhatsApp-এ অর্ডার পাঠান</button>
+  <p class="muted">অর্ডার পাঠানোর পর WhatsApp খুলবে। অর্ডার হিস্ট্রিতে রাখতে আগে Customer Account-এ লগইন করো।</p>
+ </div>
+</section>
+
+<section id="supportPage" class="page">
+ <div class="sectionhead"><h2>🎧 Customer Support</h2></div>
+ <div class="panel"><h3>কীভাবে সাহায্য করতে পারি?</h3><p class="muted">পণ্য, অর্ডার বা ডেলিভারি সম্পর্কে জানতে WhatsApp-এ যোগাযোগ করো।</p>
+ <button class="btn" onclick="contactSupport()">WhatsApp Support</button></div>
+ <div class="panel"><h3>সাধারণ প্রশ্ন</h3><details><summary>কীভাবে অর্ডার করব?</summary><p class="muted">পণ্য কার্টে যোগ করে নাম, ফোন ও ঠিকানা দিয়ে WhatsApp-এ অর্ডার পাঠাও।</p></details><details><summary>পণ্যের Sample কোথায় পাব?</summary><p class="muted">পণ্যের Details খুলে Sample Page দেখো।</p></details><details><summary>অর্ডার ট্র্যাক করব কীভাবে?</summary><p class="muted">Account পেজে Order Tracking অংশে অর্ডার আইডি লিখো।</p></details></div>
+</section>
+
+<section id="accountPage" class="page">
+ <div class="sectionhead"><h2>👤 Account</h2><span class="muted" id="userState">Guest</span></div>
+ <div class="panel" id="authPanel">
+  <h3>Customer Login / Register</h3><p class="muted">এই ডেমোতে অ্যাকাউন্ট শুধু এই ব্রাউজার/ফোনে সংরক্ষিত হয়।</p>
+  <div class="field"><label>নাম</label><input id="loginName" placeholder="তোমার নাম"></div>
+  <div class="field"><label>মোবাইল নম্বর</label><input id="loginPhone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+  <button class="btn" onclick="login()">Login / Register</button>
+ </div>
+ <div class="panel" id="loggedPanel" style="display:none"><div class="between"><div><b id="loggedName"></b><div class="muted" id="loggedPhone"></div></div><button class="btn ghost small" onclick="logout()">Logout</button></div></div>
+ <div class="panel"><div class="between"><h3>❤️ Wishlist</h3><span class="muted" id="wishCount"></span></div><div id="wishlist"></div></div>
+ <div class="panel"><h3>📦 Order History</h3><div id="orderHistory"></div></div>
+ <div class="panel"><h3>🔎 Order Tracking</h3><div class="field"><label>Order ID লিখুন</label><input id="trackId" placeholder="যেমন CZ-123456"></div><button class="btn secondary" onclick="trackOrder()">Track Order</button><div id="trackingResult"></div></div>
+ <div class="panel"><h3>🛠️ Admin Dashboard</h3><p class="muted">শুধু অনুমোদিত দোকান পরিচালকের জন্য। Admin password লিখে প্রবেশ করুন।</p><div class="field"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Admin password লিখুন" autocomplete="off"></div><button class="btn" onclick="openAdmin()">Admin Panel খুলুন</button></div>
+ <div class="panel" id="adminPanel" style="display:none"><div class="between"><h3>Admin Dashboard</h3><button class="btn ghost small" onclick="closeAdmin()">বন্ধ</button></div>
+  <h4>🖼️ Website Image Manager</h4><p class="muted">এখান থেকে Home Banner ও Header-এর CZ Logo বদলাও। নতুন PNG Logo আপলোড করলে সেটি CREATIVE ZONE লেখার পাশে দেখাবে।</p>
+  <div class="field"><label>Home Banner ছবি (প্রস্তাবিত 1200×600)</label><input id="bannerUpload" type="file" accept="image/*"><div class="row" style="margin-top:8px"><button class="btn secondary small" onclick="saveSiteImage('banner')">Banner Save</button><button class="btn ghost small" onclick="removeSiteImage('banner')">Banner Remove</button></div><img id="bannerPreview" style="display:none;width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px"></div>
+  <div class="field"><label>CZ Logo (PNG — transparent background recommended)</label><input id="logoUpload" type="file" accept="image/*"><div class="row" style="margin-top:8px"><button class="btn secondary small" onclick="saveSiteImage('logo')">Logo Save</button><button class="btn ghost small" onclick="removeSiteImage('logo')">Logo Remove</button></div><img id="logoPreview" style="display:none;max-width:180px;max-height:75px;object-fit:contain;margin-top:8px"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+  <h4 id="formTitle">নতুন পণ্য যোগ</h4><input type="hidden" id="editId">
+  <div class="field"><label>পণ্যের নাম</label><input id="pName" placeholder="যেমন জীববিজ্ঞান প্র্যাকটিক্যাল খাতা"></div>
+  <div class="two"><div class="field"><label>দাম (৳)</label><input id="pPrice" type="number" min="0" placeholder="180"></div><div class="field"><label>ক্যাটাগরি</label><select id="pCategory"><option>প্র্যাকটিক্যাল খাতা</option><option>বই ও গাইড</option><option>কম্বো সেট</option><option>অন্যান্য</option></select></div></div>
+  <div class="field"><label>সংক্ষিপ্ত বিবরণ</label><input id="pDesc" placeholder="পণ্যের বিবরণ"></div>
+  <div class="field"><label>Practical / পণ্যের বিস্তারিত বিষয়বস্তু</label><textarea id="pDetails" placeholder="কী কী practical থাকবে, উপকরণ, পদ্ধতি, পর্যবেক্ষণ ও ফলাফল লিখুন"></textarea></div>
+  <div class="field"><label>পণ্যের ছবি (ফোন থেকে)</label><input id="pImage" type="file" accept="image/*"></div>
+  <div class="field"><label>Sample Page / নমুনা লেখা</label><textarea id="pSample" placeholder="নমুনা পৃষ্ঠার লেখা এখানে দিন"></textarea></div>
+  <div class="field"><label>একাধিক Sample Page ছবি (সর্বোচ্চ 4টি)</label><input id="pSampleImages" type="file" accept="image/*" multiple><div class="muted">আগের Sample ছবিগুলো Edit করার সময় থাকবে। নতুন ছবি নির্বাচন করলে সেগুলো যোগ হবে।</div></div>
+  <button class="btn" onclick="saveProduct()">পণ্য Save করুন</button> <button class="btn ghost" onclick="resetProductForm()">Clear</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h4>পণ্য পরিচালনা</h4><div id="adminProducts"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h4>অর্ডার পরিচালনা</h4><div id="adminOrders"></div>
+ </div>
+</section>
+<footer>© <span id="year"></span> Creative Zone · Learn • Create • Grow</footer>
+</main>
+
+<nav class="bottomnav">
+ <button class="navitem active" data-page="homePage" onclick="showPage('homePage',this)"><span class="ico">⌂</span>হোম</button>
+ <button class="navitem" data-page="cartPage" onclick="showPage('cartPage',this)"><span class="ico">🛒</span>কার্ট <span id="navCartCount"></span></button>
+ <button class="navitem" data-page="supportPage" onclick="showPage('supportPage',this)"><span class="ico">🎧</span>সাপোর্ট</button>
+ <button class="navitem" data-page="accountPage" onclick="showPage('accountPage',this)"><span class="ico">👤</span>অ্যাকাউন্ট</button>
+</nav>
+
+<div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetails()"><div class="modal"><div class="modalhead"><h2 id="detailTitle">Product Details</h2><button class="close" onclick="closeDetails()">✕</button></div><div id="detailContent"></div></div></div>
+
+<script>
+// গুরুত্বপূর্ণ: নিজের WhatsApp নম্বর দেশের কোডসহ বসাও, + বা স্পেস দেবে না। উদাহরণ 8801712345678
+const STORE_WHATSAPP = "8801929866448";
+const ADMIN_PIN_HASH = "a6810018a88fd082b40e8a2ecc48a3a8f9c891ecd0339800badcdb846aabd84b"; // Frontend hash only; production admin auth requires a server.
+const DEFAULT_PRODUCTS = [
+{id:1,name:"জীববিজ্ঞান প্র্যাকটিক্যাল খাতা",category:"প্র্যাকটিক্যাল খাতা",price:200,desc:"SSC ব্যবহারিক খাতা",emoji:"🌿",sample:"জীববিজ্ঞান প্র্যাকটিক্যাল খাতা\\nনমুনা পৃষ্ঠা: উদ্ভিদ কোষের চিত্র ও পরিচিতি।"},
+{id:2,name:"রসায়ন প্র্যাকটিক্যাল খাতা",category:"প্র্যাকটিক্যাল খাতা",price:250,desc:"চিত্র ও পরীক্ষার বিবরণসহ",emoji:"🧪",sample:"রসায়ন প্র্যাকটিক্যাল\\nপরীক্ষা: অম্ল ও ক্ষার শনাক্তকরণ।"},
+{id:3,name:"পদার্থবিজ্ঞান প্র্যাকটিক্যাল খাতা",category:"প্র্যাকটিক্যাল খাতা",price:280,desc:"বোর্ড সিলেবাস অনুযায়ী",emoji:"⚛️",sample:"পদার্থবিজ্ঞান প্র্যাকটিক্যাল\\nপরীক্ষা: সরল দোলকের সাহায্যে সময়কাল নির্ণয়।"},
+{id:4,name:"উচ্চতর গণিত প্র্যাকটিক্যাল খাতা",category:"প্র্যাকটিক্যাল খাতা",price:270,desc:"প্রয়োজনীয় চিত্র ও সমাধানসহ",emoji:"📐",sample:"উচ্চতর গণিত\\nনমুনা: ফাংশন ও গ্রাফ।"},
+{id:5,name:"SSC বিজ্ঞান গাইড",category:"বই ও গাইড",price:250,desc:"পরীক্ষার প্রস্তুতির জন্য",emoji:"📘",sample:"SSC বিজ্ঞান গাইড\\nঅধ্যায়ভিত্তিক প্রশ্ন ও অনুশীলন।"},
+{id:6,name:"বাংলা সহায়ক বই",category:"বই ও গাইড",price:200,desc:"সহজ ভাষায় সাজানো",emoji:"📚",sample:"বাংলা সহায়ক বই\\nনমুনা: ব্যাকরণ ও রচনা অনুশীলন।"},
+{id:7,name:"ইংরেজি Grammar বই",category:"বই ও গাইড",price:220,desc:"ব্যাকরণ অনুশীলনসহ",emoji:"🔤",sample:"English Grammar\\nSample: Parts of Speech and Tense."},
+{id:8,name:"প্র্যাকটিক্যাল খাতা সেট",category:"কম্বো সেট",price:650,desc:"একাধিক বিষয়ের খাতা একসাথে",emoji:"📚",sample:"কম্বো সেটে একাধিক বিষয়ের প্র্যাকটিক্যাল খাতা রয়েছে।"}
+];
+const PRACTICAL_DETAILS = {1:"এই খাতায় সাধারণত জীববিজ্ঞানের ব্যবহারিক কাজগুলো সাজানো থাকবে: পরীক্ষার/কাজের নাম, উদ্দেশ্য, প্রয়োজনীয় উপকরণ, পদ্ধতি, পর্যবেক্ষণ, ফলাফল এবং প্রয়োজনীয় চিত্র। উদাহরণ: অণুবীক্ষণ যন্ত্রে কোষ পর্যবেক্ষণ, উদ্ভিদ ও প্রাণী কোষের চিত্র, টিস্যু শনাক্তকরণ এবং ব্যবহারিক প্রশ্নের উত্তর।",2:"এই খাতায় রসায়নের ব্যবহারিক পরীক্ষার জন্য পরীক্ষার নাম, উদ্দেশ্য, রাসায়নিক ও যন্ত্রপাতির তালিকা, পরীক্ষার ধাপ, পর্যবেক্ষণ, বিক্রিয়ার সমীকরণ, ফলাফল এবং সতর্কতা থাকবে। উদাহরণ: অম্ল-ক্ষার শনাক্তকরণ, নির্দেশকের ব্যবহার এবং সাধারণ লবণ/দ্রবণ সংক্রান্ত পরীক্ষা।",3:"এই খাতায় পদার্থবিজ্ঞানের ব্যবহারিক কাজের নাম, উদ্দেশ্য, প্রয়োজনীয় যন্ত্রপাতি, সূত্র, পরীক্ষার পদ্ধতি, পর্যবেক্ষণ ছক, হিসাব, গ্রাফ/চিত্র, ফলাফল ও সতর্কতা থাকবে। উদাহরণ: সরল দোলকের সময়কাল নির্ণয় এবং পরিমাপভিত্তিক ব্যবহারিক কাজ।",4:"এই খাতায় উচ্চতর গণিতের ব্যবহারিক অংশের জন্য কাজের শিরোনাম, উদ্দেশ্য, প্রয়োজনীয় উপকরণ, ধাপে ধাপে সমাধান, সারণি, গ্রাফ/চিত্র, পর্যবেক্ষণ এবং উপসংহার থাকবে। উদাহরণ: ফাংশনের গ্রাফ অঙ্কন, স্থানাঙ্ক জ্যামিতি ও পরিসংখ্যানভিত্তিক কাজ।"};
+function getPracticalDetails(p){return p.details||PRACTICAL_DETAILS[p.id]||(p.category==="প্র্যাকটিক্যাল খাতা"?"এই প্র্যাকটিক্যালে কাজের নাম, উদ্দেশ্য, প্রয়োজনীয় উপকরণ, কাজের পদ্ধতি, পর্যবেক্ষণ, চিত্র/হিসাব, ফলাফল ও সতর্কতা অন্তর্ভুক্ত থাকবে। নির্দিষ্ট অধ্যায় ও কাজের তালিকা জানতে Sample Page দেখুন।":"এই পণ্যের বিস্তারিত তথ্য Admin Panel থেকে যোগ করা হবে।")}
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem("cz_"+k))??d}catch{return d}};
+let products=read("products",DEFAULT_PRODUCTS),cart=read("cart",{}),wishlist=read("wishlist",[]),orders=read("orders",[]),user=read("user",null),reviews=read("reviews",{}),siteSettings=read("siteSettings",{}),activeCat="সব";
+const $=id=>document.getElementById(id), money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
+function persist(){localStorage.setItem("cz_products",JSON.stringify(products));localStorage.setItem("cz_cart",JSON.stringify(cart));localStorage.setItem("cz_wishlist",JSON.stringify(wishlist));localStorage.setItem("cz_orders",JSON.stringify(orders));localStorage.setItem("cz_user",JSON.stringify(user));localStorage.setItem("cz_reviews",JSON.stringify(reviews));localStorage.setItem("cz_siteSettings",JSON.stringify(siteSettings));}
+function showPage(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".navitem").forEach(x=>x.classList.remove("active"));(btn||document.querySelector(`[data-page="${id}"]`))?.classList.add("active");window.scrollTo(0,0);if(id==="cartPage")renderCart();if(id==="accountPage")renderAccount();}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("cz_dark",document.body.classList.contains("dark"))}
+if(localStorage.getItem("cz_dark")==="true")document.body.classList.add("dark");
+function toggleLanguage(){alert("এই সংস্করণে মূল ইন্টারফেস বাংলা রাখা হয়েছে। English version পরবর্তী আপডেটে যোগ করা যাবে।")}
+function categories(){return ["সব",...new Set(products.map(p=>p.category))]}
+function renderFilters(){$("filters").innerHTML=categories().map(c=>`<button class="chip ${activeCat===c?'active':''}" onclick="activeCat='${esc(c)}';renderFilters();renderProducts()">${esc(c)}</button>`).join("")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function productImage(p){return p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:esc(p.emoji||"📚")}
+function renderSiteImages(){let b=siteSettings.banner,l=siteSettings.logo;$("heroImage").src=b||"";$("heroImage").style.display=b?"block":"none";$("heroArt").style.display=b?"none":"block";$("siteLogo").src=l||"cz-logo.png";$("siteLogo").style.display="block";$("textLogo").style.display="block";$("bannerPreview").src=b||"";$("bannerPreview").style.display=b?"block":"none";$("logoPreview").src=l||"cz-logo.png";$("logoPreview").style.display="block";}
+function compressImage(file,maxSide=1200,quality=.76){return new Promise((resolve,reject)=>{let fr=new FileReader();fr.onerror=reject;fr.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let scale=Math.min(1,maxSide/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",quality))};im.src=fr.result};fr.readAsDataURL(file)})}
+async function saveSiteImage(kind){let input=$(kind==="banner"?"bannerUpload":"logoUpload"),file=input.files[0];if(!file)return alert("আগে একটি ছবি নির্বাচন করো");try{if(kind==="logo"&&file.type==="image/png"){siteSettings.logo=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}else{siteSettings[kind]=await compressImage(file,kind==="banner"?1400:700,.75)}persist();renderSiteImages();input.value="";alert((kind==="banner"?"Banner":"Logo")+" আপডেট হয়েছে")}catch(e){alert("ছবি পড়া যায়নি। অন্য ছবি চেষ্টা করো।")}}
+function removeSiteImage(kind){if(!siteSettings[kind])return alert("এই ছবি সেট করা নেই");if(!confirm("ছবিটি সরিয়ে ফেলবে?"))return;delete siteSettings[kind];persist();renderSiteImages();alert("ছবি সরানো হয়েছে") }
+function ratingSummary(id){let list=reviews[id]||[];let count=list.length;let avg=count?list.reduce((sum,r)=>sum+Number(r.rating||0),0)/count:0;let rounded=Math.round(avg);return {count,avg,stars:count?("★".repeat(rounded)+"☆".repeat(5-rounded)):"☆☆☆☆☆"}}
+function orderNow(id){addCart(id);showPage("cartPage");}
+function renderProducts(){let q=$("search").value.trim().toLowerCase();let list=products.filter(p=>(activeCat==="সব"||p.category===activeCat)&&(`${p.name} ${p.desc||""}`).toLowerCase().includes(q));$("resultCount").textContent=list.length+"টি পণ্য";$("products").innerHTML=list.map(p=>{let r=ratingSummary(p.id);return `<article class="card"><div class="productpic">${productImage(p)}</div><div class="info"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.desc||"")}</div><div class="ratingline"><span class="stars">${r.stars}</span><b>${r.count?r.avg.toFixed(1):"নতুন"}</b><span class="muted">(${r.count} রিভিউ)</span></div><div class="price">${money(p.price)}</div><div class="cardactions"><button class="btn small" onclick="addCart(${p.id})">কার্টে যোগ</button><button class="btn secondary small" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div><button class="btn small" style="width:100%;margin-top:7px" onclick="orderNow(${p.id})">অর্ডার করুন →</button><button class="btn ghost small" style="width:100%;margin-top:7px" onclick="showDetails(${p.id})">বিস্তারিত, Sample ও Review</button></div></article>`}).join("")||'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>'}
+function addCart(id){cart[id]=(cart[id]||0)+1;persist();updateCounts();alert("কার্টে যোগ হয়েছে");}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];persist();renderCart();updateCounts()}
+function updateCounts(){let n=Object.values(cart).reduce((a,b)=>a+b,0);$("navCartCount").textContent=n?`(${n})`:"";$("cartCount").textContent=n+"টি পণ্য"}
+function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0),total=0;$("cartItems").innerHTML=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);if(!p)return"";total+=p.price*q;return `<div class="listline"><div><b>${esc(p.name)}</b><div class="muted">${money(p.price)} × ${q}</div></div><div class="row"><button class="btn ghost small" onclick="changeQty(${id},-1)">−</button><b>${q}</b><button class="btn ghost small" onclick="changeQty(${id},1)">+</button></div></div>`}).join("")||'<div class="empty">তোমার কার্ট খালি। Home থেকে পণ্য যোগ করো।</div>';$("cartTotal").textContent=money(total);updateCounts()}
+function checkout(){let entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length)return alert("আগে কার্টে পণ্য যোগ করো");let name=$("orderName").value.trim(),phone=$("orderPhone").value.trim(),address=$("orderAddress").value.trim();if(!name||!phone||!address)return alert("নাম, মোবাইল ও ঠিকানা পূরণ করো");if(STORE_WHATSAPP.includes("X"))return alert('index.html-এ STORE_WHATSAPP-এ নিজের নম্বর বসাও।');let total=0,lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.price*q;return `• ${p.name} — ${q}টি = ${money(p.price*q)}`});let oid="CZ-"+Date.now().toString().slice(-8);let order={id:oid,name,phone,address,items:entries.map(([id,q])=>({id:Number(id),qty:q})),total,status:"অর্ডার গ্রহণের অপেক্ষায়",date:new Date().toLocaleString("bn-BD")};orders.unshift(order);persist();let msg=`নতুন অর্ডার: ${oid}\\nনাম: ${name}\\nমোবাইল: ${phone}\\nঠিকানা: ${address}\\n\\n${lines.join("\\n")}\\n\\nমোট: ${money(total)}`;window.open("https://wa.me/"+STORE_WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");cart={};persist();renderCart();alert("অর্ডারটি এই ডিভাইসের Order History-তে রাখা হয়েছে। WhatsApp-এ পাঠানো মেসেজটি Send করো।")}
+function contactSupport(){if(STORE_WHATSAPP.includes("X"))return alert("আগে STORE_WHATSAPP-এ নম্বর বসাও");window.open("https://wa.me/"+STORE_WHATSAPP+"?text="+encodeURIComponent("Creative Zone Support — আমার সাহায্য প্রয়োজন।"),"_blank")}
+function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];persist();renderProducts();renderAccount()}
+function showDetails(id){let p=products.find(x=>x.id==id);if(!p)return;let rv=reviews[id]||[];$("detailTitle").textContent=p.name;$("detailContent").innerHTML=`<div class="producthero"><div class="productpic">${productImage(p)}</div><div><span class="status">${esc(p.category)}</span><h2>${esc(p.name)}</h2><p class="muted">${esc(p.desc||"")}</p><div class="price">${money(p.price)}</div><button class="btn" onclick="addCart(${p.id});">কার্টে যোগ করো</button> <button class="btn secondary" onclick="toggleWish(${p.id})">♡ Wishlist</button></div></div><h3>📚 প্র্যাকটিক্যালের বিস্তারিত</h3><div class="sample">${esc(getPracticalDetails(p))}</div><h3>📄 Sample Page</h3><div class="sample">${esc(p.sample||"এই পণ্যের Sample এখনো যোগ করা হয়নি।")}</div>${(p.sampleImages||[]).length?`<div class="grid" style="margin-top:12px">${p.sampleImages.map((src,i)=>`<div class="card"><img src="${src}" alt="Sample ${i+1}" style="width:100%;height:190px;object-fit:contain;background:var(--bg)"></div>`).join("")}</div>`:""}<h3>⭐ Customer Reviews</h3><div class="ratingline"><span class="stars">${ratingSummary(id).stars}</span><b>${ratingSummary(id).count?ratingSummary(id).avg.toFixed(1):"নতুন"}</b><span class="muted">(${ratingSummary(id).count} রিভিউ)</span></div><div>${rv.map(r=>`<div class="listline"><div><b>${esc(r.name)}</b> <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span><div class="muted">${esc(r.text)}</div></div></div>`).join("")||'<p class="muted">এখনো কোনো রিভিউ নেই।</p>'}</div><div class="field"><label>তোমার নাম</label><input id="reviewName" placeholder="নাম"></div><div class="field"><label>রেটিং</label><select id="reviewRating"><option value="5">5 ★★★★★</option><option value="4">4 ★★★★</option><option value="3">3 ★★★</option><option value="2">2 ★★</option><option value="1">1 ★</option></select></div><div class="field"><label>মতামত</label><textarea id="reviewText" placeholder="তোমার মতামত লিখো"></textarea></div><button class="btn secondary" onclick="addReview(${p.id})">Review জমা দাও</button>`;$("detailOverlay").style.display="block"}
+function closeDetails(){$("detailOverlay").style.display="none"}
+function addReview(id){let name=$("reviewName").value.trim(),txt=$("reviewText").value.trim(),rating=Number($("reviewRating").value);if(!name||!txt)return alert("নাম ও মতামত লিখো");reviews[id]=reviews[id]||[];reviews[id].unshift({name,text:txt,rating});persist();renderProducts();showDetails(id)}
+function login(){let name=$("loginName").value.trim(),phone=$("loginPhone").value.trim();if(!name||!phone)return alert("নাম ও মোবাইল নম্বর দাও");user={name,phone};persist();renderAccount();alert("এই ডিভাইসে লগইন হয়েছে")}
+function logout(){user=null;persist();renderAccount()}
+function renderAccount(){$("userState").textContent=user?user.name:"Guest";$("authPanel").style.display=user?"none":"block";$("loggedPanel").style.display=user?"block":"none";if(user){$("loggedName").textContent=user.name;$("loggedPhone").textContent=user.phone}$("wishCount").textContent=wishlist.length+"টি";$("wishlist").innerHTML=wishlist.map(id=>products.find(p=>p.id==id)).filter(Boolean).map(p=>`<div class="listline"><b>${esc(p.name)}</b><button class="btn ghost small" onclick="showDetails(${p.id})">দেখুন</button></div>`).join("")||'<p class="muted">Wishlist খালি।</p>';$("orderHistory").innerHTML=orders.filter(o=>!user||o.phone===user.phone).map(o=>`<div class="listline"><div><b>${o.id}</b><div class="muted">${esc(o.date)} · ${money(o.total)}</div><span class="status">${esc(o.status)}</span></div><button class="btn ghost small" onclick="fillTrack('${o.id}')">Track</button></div>`).join("")||'<p class="muted">এখনো কোনো অর্ডার নেই।</p>'}
+function fillTrack(id){$("trackId").value=id;trackOrder()}
+function trackOrder(){let id=$("trackId").value.trim(),o=orders.find(x=>x.id===id);$("trackingResult").innerHTML=o?`<div class="panel"><b>${o.id}</b><p>${esc(o.status)}</p><div class="muted">${esc(o.date)}</div></div>`:'<p class="muted">এই ডিভাইসে অর্ডারটি পাওয়া যায়নি।</p>'}
+async function openAdmin(){let pin=$("adminPin").value;if(!pin)return alert("Admin password লিখুন");try{let bytes=new TextEncoder().encode("creative-zone-1457-v1:"+pin);let digest=await crypto.subtle.digest("SHA-256",bytes);let hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");if(hash!==ADMIN_PIN_HASH){$("adminPin").value="";return alert("ভুল password")} $("adminPin").value="";$("adminPanel").style.display="block";renderAdmin();$("adminPanel").scrollIntoView({behavior:"smooth"})}catch(e){alert("Secure login চালু করা যায়নি। HTTPS-এ ওয়েবসাইট খুলে আবার চেষ্টা করুন।")}}
+function closeAdmin(){$("adminPanel").style.display="none"}
+function resetProductForm(){["editId","pName","pPrice","pDesc","pDetails","pSample"].forEach(id=>$(id).value="");["pImage","pSampleImages"].forEach(id=>$(id).value="");$("formTitle").textContent="নতুন পণ্য যোগ"}
+async function saveProduct(){let name=$("pName").value.trim(),price=Number($("pPrice").value);if(!name||!price||price<0)return alert("পণ্যের নাম ও সঠিক দাম দাও");let id=$("editId").value?Number($("editId").value):Date.now();let old=products.find(p=>p.id===id)||{};let image=old.image||"";let file=$("pImage").files[0];try{if(file)image=await compressImage(file,1000,.72);let sampleImages=[...(old.sampleImages||[])];let sampleFiles=Array.from($("pSampleImages").files||[]);if(sampleFiles.length>4)return alert("একবারে সর্বোচ্চ 4টি Sample ছবি নির্বাচন করো");for(let f of sampleFiles){if(sampleImages.length>=4)break;sampleImages.push(await compressImage(f,1000,.7))}let p={...old,id,name,price,category:$("pCategory").value,desc:$("pDesc").value.trim(),sample:$("pSample").value.trim(),details:$("pDetails").value.trim(),emoji:old.emoji||"📚",image,sampleImages};if(old.id)products=products.map(x=>x.id===id?p:x);else products.unshift(p);try{persist()}catch(storageError){alert("ফোনের Browser Storage পূর্ণ হয়ে গেছে। ছোট ছবি ব্যবহার করো বা পুরোনো Sample ছবি কমাও।");return}renderFilters();renderProducts();renderAdmin();resetProductForm();alert("পণ্য ও ছবি সংরক্ষণ হয়েছে।")}catch(e){alert("ছবি আপলোড করা যায়নি। JPG/PNG ছবি দিয়ে আবার চেষ্টা করো।")}}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;$("editId").value=p.id;$("pName").value=p.name;$("pPrice").value=p.price;$("pCategory").value=p.category;$("pDesc").value=p.desc||"";$("pDetails").value=p.details||getPracticalDetails(p);$("pSample").value=p.sample||"";$("pImage").value="";$("pSampleImages").value="";$("formTitle").textContent="পণ্য Edit করুন";$("adminPanel").scrollIntoView({behavior:"smooth"})}
+function deleteProduct(id){if(!confirm("পণ্যটি মুছে ফেলবে?"))return;products=products.filter(p=>p.id!==id);persist();renderFilters();renderProducts();renderAdmin()}
+function renderAdmin(){$("adminProducts").innerHTML=products.map(p=>`<div class="listline"><div><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><div class="row"><button class="btn ghost small" onclick="editProduct(${p.id})">Edit</button><button class="btn danger small" onclick="deleteProduct(${p.id})">Delete</button></div></div>`).join("");$("adminOrders").innerHTML=orders.map(o=>`<div class="listline"><div><b>${o.id}</b><div class="muted">${esc(o.name)} · ${money(o.total)}</div><select onchange="setOrderStatus('${o.id}',this.value)"><option ${o.status==="অর্ডার গ্রহণের অপেক্ষায়"?"selected":""}>অর্ডার গ্রহণের অপেক্ষায়</option><option ${o.status==="অর্ডার কনফার্ম"?"selected":""}>অর্ডার কনফার্ম</option><option ${o.status==="প্যাকেজিং"?"selected":""}>প্যাকেজিং</option><option ${o.status==="কুরিয়ারে পাঠানো হয়েছে"?"selected":""}>কুরিয়ারে পাঠানো হয়েছে</option><option ${o.status==="ডেলিভারি সম্পন্ন"?"selected":""}>ডেলিভারি সম্পন্ন</option><option ${o.status==="বাতিল"?"selected":""}>বাতিল</option></select></div></div>`).join("")||'<p class="muted">এখনো কোনো অর্ডার নেই।</p>'}
+function setOrderStatus(id,status){let o=orders.find(x=>x.id===id);if(o){o.status=status;persist();renderAdmin();renderAccount()}}
+$("search").addEventListener("input",renderProducts);$("year").textContent=new Date().getFullYear();renderFilters();renderProducts();renderCart();renderAccount();renderSiteImages();persist();
+</script>
+</body></html>

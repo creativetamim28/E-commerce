@@ -1,0 +1,22 @@
+বর্তমান অবস্থা
+==============
+[সম্পন্ন] Existing website UI ও product image manager রাখা হয়েছে।
+[সম্পন্ন] Product card star rating / review count ও direct order button আছে।
+[সম্পন্ন] Existing cart, wishlist, WhatsApp order flow রাখা হয়েছে।
+[সম্পন্ন] SQL starter schema ও deployment notes যোগ করা হয়েছে।
+
+[এখনও প্রয়োজন] Supabase project credentials দিয়ে frontend integration।
+[এখনও প্রয়োজন] Secure server-side checkout, price validation, rate limiting।
+[এখনও প্রয়োজন] Supabase Auth-ভিত্তিক Admin login ও order management UI।
+[এখনও প্রয়োজন] Cloud Storage bucket ও image upload integration।
+[এখনও প্রয়োজন] Live deployment এবং end-to-end test।
+
+এই অসম্পন্ন অংশগুলো credentials / project setup ছাড়া সম্পন্ন হয়েছে বলে দাবি করা
+যাবে না। service_role key বা database password কখনো পাঠাবেন না।
+
+[সম্পন্ন] Admin password field masked; page UI থেকে PIN disclosure সরানো হয়েছে (static frontend security limitation remains).
+[সম্পন্ন] Practical product details modal এবং Admin-editable Practical Details field যোগ হয়েছে।
+[সম্পন্ন] Home page payment information (bKash, Nagad, Binance) এবং Privacy Policy যোগ হয়েছে।
+[সম্পন্ন] Header-এ default CZ PNG logo; Admin Panel থেকে logo replacement supported.
+[এখনও প্রয়োজন] Production-grade Admin security-এর জন্য Supabase Auth/server-side authorization; 4-digit client-side password check secure production authentication নয়।
+[এখনও প্রয়োজন] বাস্তব bKash/Nagad নম্বর এবং Binance Pay ID owner-এর কাছ থেকে নিয়ে payment section-এ বসানো।
