@@ -43,7 +43,7 @@ footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
 
 <main class="wrap">
 <section id="homePage" class="page active">
- <div class="hero" id="homeHero"><img id="heroImage" class="hero-bg" alt="Home banner"><div class="hero-content"><span class="tag">শিক্ষার্থীদের জন্য বিশেষ সংগ্রহ</span><h1>পড়াশোনার সঙ্গী,<br>Creative Zone-এর সাথে</h1><p>SSC ও HSC শিক্ষার্থীদের জন্য প্র্যাকটিক্যাল খাতা, বই এবং প্রয়োজনীয় শিক্ষা উপকরণ।</p></div><div class="art" id="heroArt">📚✏️</div></div>
+ <div class="hero" id="homeHero"><img id="heroImage" class="hero-bg" alt="Home banner"><div class="hero-content"><span class="tag">শিক্ষার্থীদের জন্য বিশেষ সংগ্রহ</span><h1> হাতে লেখা প্রাকটিক্যাল,<br>Creative Zone-এর সাথে</h1><p>SSC ও HSC শিক্ষার্থীদের জন্য রেডিমেড প্র্যাকটিক্যাল খাতা </p></div><div class="art" id="heroArt">📚✏️</div></div>
  <div class="sectionhead"><h2>সকল পণ্য</h2><span class="muted" id="resultCount"></span></div>
  <div class="filters" id="filters"></div><section class="grid" id="products"></section>
  <section class="features"><div class="feature"><span>📖</span><b>শিক্ষামূলক সংগ্রহ</b><div class="muted">খাতা ও বই এক জায়গায়</div></div><div class="feature"><span>💬</span><b>সহজ অর্ডার</b><div class="muted">WhatsApp-এ অর্ডার পাঠান</div></div><div class="feature"><span>🎓</span><b>শিক্ষার্থীবান্ধব</b><div class="muted">পড়াশোনার প্রয়োজনীয় সামগ্রী</div></div></section>
@@ -63,13 +63,13 @@ footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
   <div class="sectionhead"><h2>🔒 Privacy Policy</h2></div>
   <p>Creative Zone আপনার অর্ডার সম্পন্ন ও গ্রাহক সহায়তার জন্য প্রয়োজনীয় তথ্য—যেমন নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা, অর্ডারের বিবরণ এবং রিভিউ—ব্যবহার করে।</p>
   <ul>
-   <li>এই সংস্করণে data local browser storage-এ সংরক্ষিত থাকে; Supabase Cloud Sync configure না করলে অন্য device/browser-এ স্বয়ংক্রিয় sync হবে না।</li>
+   <li>এই সংস্করণে data browser স্বয়ংক্রিয় sync হবে না।</li>
    <li>WhatsApp-এ অর্ডার পাঠালে আপনার নির্বাচিত তথ্য WhatsApp-এর মাধ্যমে দোকানে পাঠানো হয়; WhatsApp-এর নিজস্ব Privacy Policy প্রযোজ্য।</li>
    <li>অর্ডার ও সাপোর্ট পরিচালনার প্রয়োজন ছাড়া গ্রাহকের তথ্য প্রকাশ বা বিক্রির উদ্দেশ্যে ব্যবহার করা উচিত নয়।</li>
    <li>ব্রাউজারের ডেটা মুছে ফেললে এই ডিভাইসে সংরক্ষিত তথ্য হারাতে পারে। নিয়মিত Backup রাখুন।</li>
    <li>তথ্য সংশোধন বা মুছে ফেলার অনুরোধের জন্য WhatsApp Support-এ যোগাযোগ করুন।</li>
   </ul>
-  <p class="muted">এই নীতিটি বর্তমান browser-local demo সংস্করণের জন্য। Cloud database চালু হলে সংরক্ষণ, retention ও security practice অনুযায়ী নীতিটি হালনাগাদ করতে হবে।</p>
+  <p class="muted">এই নীতিটি বর্তমান সংরক্ষণ, retention ও security practice অনুযায়ী নীতিটি হালনাগাদ করতে হবে।</p>
  </section>
 
 </section>
@@ -79,7 +79,7 @@ footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
  <div class="panel" id="cartItems"></div>
  <div class="panel"><div class="between"><b>মোট</b><strong class="price" id="cartTotal">৳০</strong></div>
   <div class="field"><label>তোমার নাম</label><input id="orderName" placeholder="নাম লিখুন"></div>
-  <div class="field"><label>মোবাইল নম্বর</label><input id="orderPhone" placeholder="018*******" inputmode="tel"></div>
+  <div class="field"><label>মোবাইল নম্বর</label><input id="orderPhone" placeholder="017XXXXXX" inputmode="tel"></div>
   <div class="field"><label>ডেলিভারি ঠিকানা</label><textarea id="orderAddress" placeholder="সম্পূর্ণ ঠিকানা লিখুন"></textarea></div>
   <button class="btn" style="width:100%" onclick="checkout()">WhatsApp-এ অর্ডার পাঠান</button>
   <p class="muted">অর্ডার পাঠানোর পর WhatsApp খুলবে। অর্ডার হিস্ট্রিতে রাখতে আগে Customer Account-এ লগইন করো।</p>
@@ -105,7 +105,7 @@ footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
  <div class="panel"><div class="between"><h3>❤️ Wishlist</h3><span class="muted" id="wishCount"></span></div><div id="wishlist"></div></div>
  <div class="panel"><h3>📦 Order History</h3><div id="orderHistory"></div></div>
  <div class="panel"><h3>🔎 Order Tracking</h3><div class="field"><label>Order ID লিখুন</label><input id="trackId" placeholder="যেমন CZ-123456"></div><button class="btn secondary" onclick="trackOrder()">Track Order</button><div id="trackingResult"></div></div>
- <div class="panel"><h3>🛠️ Admin Dashboard</h3><p class="muted">Cloud database পরিচালনার জন্য Admin Supabase Email ও Password দিয়ে sign in করতে হবে।</p><div class="field"><label>Admin Email</label><input id="adminEmail" type="email" placeholder="admin email"></div><div class="field"><label>Admin Password</label><input id="adminPassword" type="password" placeholder="Supabase Auth password" autocomplete="off"></div><button class="btn" onclick="openAdmin()">Admin Sign in</button><button class="btn ghost small" onclick="adminSignOut()">Sign out</button><div class="muted" id="cloudStatus" style="margin-top:8px">Cloud Sync setup required</div></div>
+ <div class="panel"><h3>🛠️ Admin Dashboard</h3><p class="muted">Admin panel Email & Passwor</p><div class="field"><label>Admin Email</label><input id="adminEmail" type="email" placeholder="admin email"></div><div class="field"><label>Admin Password</label><input id="adminPassword" type="password" placeholder="Supabase Auth password" autocomplete="off"></div><button class="btn" onclick="openAdmin()">Admin Sign in</button><button class="btn ghost small" onclick="adminSignOut()">Sign out</button><div class="muted" id="cloudStatus" style="margin-top:8px">Cloud Sync setup required</div></div>
  <div class="panel" id="adminPanel" style="display:none"><div class="between"><h3>Admin Dashboard</h3><button class="btn ghost small" onclick="closeAdmin()">বন্ধ</button></div>
   <h4>🖼️ Website Image Manager</h4><p class="muted">এখান থেকে Home Banner ও Header-এর CZ Logo বদলাও। নতুন PNG Logo আপলোড করলে সেটি CREATIVE ZONE লেখার পাশে দেখাবে।</p>
   <div class="field"><label>Home Banner ছবি (প্রস্তাবিত 1200×600)</label><input id="bannerUpload" type="file" accept="image/*"><div class="row" style="margin-top:8px"><button class="btn secondary small" onclick="saveSiteImage('banner')">Banner Save</button><button class="btn ghost small" onclick="removeSiteImage('banner')">Banner Remove</button></div><img id="bannerPreview" style="display:none;width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px"></div>
@@ -140,7 +140,7 @@ footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // গুরুত্বপূর্ণ: নিজের WhatsApp নম্বর দেশের কোডসহ বসাও, + বা স্পেস দেবে না। উদাহরণ 8801712345678
-const STORE_WHATSAPP = "8801929866448";
+const STORE_WHATSAPP = "8801869398860";
 const ADMIN_PIN_HASH = "a6810018a88fd082b40e8a2ecc48a3a8f9c891ecd0339800badcdb846aabd84b"; // Frontend hash only; production admin auth requires a server.
 const DEFAULT_PRODUCTS = [
 {id:1,name:"জীববিজ্ঞান প্র্যাকটিক্যাল খাতা",category:"প্র্যাকটিক্যাল খাতা",price:200,desc:"SSC ব্যবহারিক খাতা",emoji:"🌿",sample:"জীববিজ্ঞান প্র্যাকটিক্যাল খাতা\\nনমুনা পৃষ্ঠা: উদ্ভিদ কোষের চিত্র ও পরিচিতি।"},
