@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#087f65">
-<meta name="description" content="Creative Zone — শিক্ষামূলক খাতা, বই ও প্র্যাকটিক্যাল সামগ্রী">
+<meta name="description" content="Creative Zone — SSC ও HSC রেডিমেড হাতে লেখা প্র্যাকটিক্যাল সামগ্রী">
 <title>Creative Zone | Books & Practical Notebooks</title>
 <style>
 :root{--green:#078b68;--green2:#08765d;--navy:#102c4c;--ink:#182235;--muted:#687386;--bg:#f4f7fb;--card:#fff;--line:#e4e9f0;--soft:#e5f5ef;--gold:#f2b544;--danger:#c0392b;--shadow:0 8px 24px #14243a0d}
@@ -66,7 +66,7 @@ footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:12px}
    <li>এই সংস্করণে data local browser storage-এ সংরক্ষিত থাকে; Supabase Cloud Sync configure না করলে অন্য device/browser-এ স্বয়ংক্রিয় sync হবে না।</li>
    <li>WhatsApp-এ অর্ডার পাঠালে আপনার নির্বাচিত তথ্য WhatsApp-এর মাধ্যমে দোকানে পাঠানো হয়; WhatsApp-এর নিজস্ব Privacy Policy প্রযোজ্য।</li>
    <li>অর্ডার ও সাপোর্ট পরিচালনার প্রয়োজন ছাড়া গ্রাহকের তথ্য প্রকাশ বা বিক্রির উদ্দেশ্যে ব্যবহার করা উচিত নয়।</li>
-   <li>ব্রাউজারের ডেটা মুছে ফেললে এই ডিভাইসে সংরক্ষিত তথ্য হারাতে পারে।</li>
+   <li>ব্রাউজারের ডেটা মুছে ফেললে এই ডিভাইসে সংরক্ষিত তথ্য হারাতে পারে। নিয়মিত Backup রাখুন।</li>
    <li>তথ্য সংশোধন বা মুছে ফেলার অনুরোধের জন্য WhatsApp Support-এ যোগাযোগ করুন।</li>
   </ul>
   <p class="muted">এই নীতিটি বর্তমান browser-local demo সংস্করণের জন্য। Cloud database চালু হলে সংরক্ষণ, retention ও security practice অনুযায়ী নীতিটি হালনাগাদ করতে হবে।</p>
@@ -156,6 +156,9 @@ const PRACTICAL_DETAILS = {1:"এই খাতায় সাধারণত জ�
 function getPracticalDetails(p){return p.details||PRACTICAL_DETAILS[p.id]||(p.category==="প্র্যাকটিক্যাল খাতা"?"এই প্র্যাকটিক্যালে কাজের নাম, উদ্দেশ্য, প্রয়োজনীয় উপকরণ, কাজের পদ্ধতি, পর্যবেক্ষণ, চিত্র/হিসাব, ফলাফল ও সতর্কতা অন্তর্ভুক্ত থাকবে। নির্দিষ্ট অধ্যায় ও কাজের তালিকা জানতে Sample Page দেখুন।":"এই পণ্যের বিস্তারিত তথ্য Admin Panel থেকে যোগ করা হবে।")}
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem("cz_"+k))??d}catch{return d}};
 let products=read("products",DEFAULT_PRODUCTS),cart=read("cart",{}),wishlist=read("wishlist",[]),orders=read("orders",[]),user=read("user",null),reviews=read("reviews",{}),siteSettings=read("siteSettings",{}),planPrices=read("planPrices",{normal:200,medium:250,premium:300}),activeCat="সব";
+// Safety fallback: a blank/invalid local catalog must never hide the starter catalog.
+if(!Array.isArray(products)||products.length===0){const backup=read("products_backup",null);products=Array.isArray(backup)&&backup.length?backup:DEFAULT_PRODUCTS.slice();}
+const LOCAL_PRODUCTS_AT_START=products.slice();
 // Migrate old product-id cart entries into default-price entries.
 cart=Object.fromEntries(Object.entries(cart).map(([k,v])=>[String(k).includes("|")?k:(k+"|default"),v]));
 const $=id=>document.getElementById(id), money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
@@ -164,11 +167,30 @@ const SUPABASE_URL="https://lzfbtdrmitvulmvwzksb.supabase.co", SUPABASE_ANON_KEY
 let supabaseClient=null,cloudReady=false,cloudAdmin=false,cloudSaveTimer=null;
 function cloudConfigured(){return SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes("PASTE_")&&CLOUD_OWNER_UID.length>20&&!CLOUD_OWNER_UID.includes("PASTE_")}
 if(cloudConfigured()&&window.supabase?.createClient){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}
-function persist(){localStorage.setItem("cz_products",JSON.stringify(products));localStorage.setItem("cz_cart",JSON.stringify(cart));localStorage.setItem("cz_wishlist",JSON.stringify(wishlist));localStorage.setItem("cz_orders",JSON.stringify(orders));localStorage.setItem("cz_user",JSON.stringify(user));localStorage.setItem("cz_reviews",JSON.stringify(reviews));localStorage.setItem("cz_siteSettings",JSON.stringify(siteSettings));localStorage.setItem("cz_planPrices",JSON.stringify(planPrices));if(cloudReady&&cloudAdmin)scheduleCloudSave()}
+function persist(){localStorage.setItem("cz_products",JSON.stringify(products));if(Array.isArray(products)&&products.length)localStorage.setItem("cz_products_backup",JSON.stringify(products));localStorage.setItem("cz_cart",JSON.stringify(cart));localStorage.setItem("cz_wishlist",JSON.stringify(wishlist));localStorage.setItem("cz_orders",JSON.stringify(orders));localStorage.setItem("cz_user",JSON.stringify(user));localStorage.setItem("cz_reviews",JSON.stringify(reviews));localStorage.setItem("cz_siteSettings",JSON.stringify(siteSettings));localStorage.setItem("cz_planPrices",JSON.stringify(planPrices));if(cloudReady&&cloudAdmin)scheduleCloudSave()}
 function scheduleCloudSave(){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>saveSharedData(),700)}
 async function saveSharedData(){if(!supabaseClient||!cloudAdmin)return;const payload={id:1,owner_uid:CLOUD_OWNER_UID,products,plan_prices:planPrices,site_settings:siteSettings,reviews,updated_at:new Date().toISOString()};const {error}=await supabaseClient.from("cz_store_data").upsert(payload,{onConflict:"id"});if(error){console.error(error);setCloudStatus("Cloud save failed: "+error.message);return}setCloudStatus("Cloud synced ✓")}
 function setCloudStatus(msg){const el=$("cloudStatus");if(el)el.textContent=msg}
-async function loadSharedData(){if(!supabaseClient){setCloudStatus("Supabase config missing — local mode");return}try{const {data,error}=await supabaseClient.from("cz_store_data").select("products,plan_prices,site_settings,reviews").eq("id",1).maybeSingle();if(error)throw error;if(data){if(Array.isArray(data.products))products=data.products;if(data.plan_prices)planPrices=data.plan_prices;if(data.site_settings)siteSettings=data.site_settings;if(data.reviews)reviews=data.reviews;localStorage.setItem("cz_products",JSON.stringify(products));localStorage.setItem("cz_planPrices",JSON.stringify(planPrices));localStorage.setItem("cz_siteSettings",JSON.stringify(siteSettings));localStorage.setItem("cz_reviews",JSON.stringify(reviews));}cloudReady=true;setCloudStatus("Shared cloud data loaded ✓")}catch(e){setCloudStatus("Cloud read failed — showing local data: "+e.message);cloudReady=true}}
+async function loadSharedData(){
+ if(!supabaseClient){setCloudStatus("Supabase config missing — local mode");return}
+ try{
+  const {data,error}=await supabaseClient.from("cz_store_data").select("products,plan_prices,site_settings,reviews").eq("id",1).maybeSingle();
+  if(error)throw error;
+  if(data){
+   // Never replace a populated local catalog with an empty cloud array.
+   if(Array.isArray(data.products)&&data.products.length>0)products=data.products;
+   else if(!Array.isArray(products)||products.length===0)products=DEFAULT_PRODUCTS.slice();
+   if(data.plan_prices)planPrices=data.plan_prices;
+   if(data.site_settings)siteSettings=data.site_settings;
+   if(data.reviews)reviews=data.reviews;
+   localStorage.setItem("cz_products",JSON.stringify(products));
+   localStorage.setItem("cz_planPrices",JSON.stringify(planPrices));
+   localStorage.setItem("cz_siteSettings",JSON.stringify(siteSettings));
+   localStorage.setItem("cz_reviews",JSON.stringify(reviews));
+  }else if(!products.length){products=DEFAULT_PRODUCTS.slice();localStorage.setItem("cz_products",JSON.stringify(products));}
+  cloudReady=true;setCloudStatus("Shared cloud data loaded ✓ (empty catalog protected)");
+ }catch(e){setCloudStatus("Cloud read failed — showing local data: "+e.message);cloudReady=true}
+}
 
 function showPage(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".navitem").forEach(x=>x.classList.remove("active"));(btn||document.querySelector(`[data-page="${id}"]`))?.classList.add("active");window.scrollTo(0,0);if(id==="cartPage")renderCart();if(id==="accountPage")renderAccount();}
 function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("cz_dark",document.body.classList.contains("dark"))}
@@ -184,7 +206,7 @@ async function saveSiteImage(kind){let input=$(kind==="banner"?"bannerUpload":"l
 function removeSiteImage(kind){if(!siteSettings[kind])return alert("এই ছবি সেট করা নেই");if(!confirm("ছবিটি সরিয়ে ফেলবে?"))return;delete siteSettings[kind];persist();renderSiteImages();alert("ছবি সরানো হয়েছে") }
 function ratingSummary(id){let list=reviews[id]||[];let count=list.length;let avg=count?list.reduce((sum,r)=>sum+Number(r.rating||0),0)/count:0;let rounded=Math.round(avg);return {count,avg,stars:count?("★".repeat(rounded)+"☆".repeat(5-rounded)):"☆☆☆☆☆"}}
 function orderNow(id){let p=products.find(x=>x.id==id);if(p&&p.category==="প্র্যাকটিক্যাল খাতা"){showDetails(id);return}addCart(id,"default");showPage("cartPage");}
-function renderProducts(){let q=$("search").value.trim().toLowerCase();let list=products.filter(p=>(activeCat==="সব"||p.category===activeCat)&&(`${p.name} ${p.desc||""}`).toLowerCase().includes(q));$("resultCount").textContent=list.length+"টি পণ্য";$("products").innerHTML=list.map(p=>{let r=ratingSummary(p.id);return `<article class="card"><div class="productpic clickable" onclick="showDetails(${p.id})" title="বিস্তারিত দেখুন">${productImage(p)}</div><div class="info"><h3 onclick="showDetails(${p.id})" style="cursor:pointer">${esc(p.name)}</h3><div class="muted">${esc(p.desc||"")}</div><div class="ratingline"><span class="stars">${r.stars}</span><b>${r.count?r.avg.toFixed(1):"নতুন"}</b><span class="muted">(${r.count} রিভিউ)</span></div><div class="price">${money(p.category==="প্র্যাকটিক্যাল খাতা"?planPrices.normal:p.price)}</div><div class="cardactions"><button class="btn small" onclick="${p.category==='প্র্যাকটিক্যাল খাতা'?`showDetails(${p.id})`:`addCart(${p.id})`} ">${p.category==='প্র্যাকটিক্যাল খাতা'?'Plan বেছে নিন':'কার্টে যোগ'}</button><button class="btn secondary small" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div><button class="btn small" style="width:100%;margin-top:7px" onclick="orderNow(${p.id})">অর্ডার করুন →</button><button class="btn ghost small" style="width:100%;margin-top:7px" onclick="showDetails(${p.id})">বিস্তারিত, Sample ও Review</button></div></article>`}).join("")||'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>'}
+function renderProducts(){if(!Array.isArray(products)||products.length===0)products=DEFAULT_PRODUCTS.slice();let q=$("search").value.trim().toLowerCase();let list=products.filter(p=>(activeCat==="সব"||p.category===activeCat)&&(`${p.name} ${p.desc||""}`).toLowerCase().includes(q));$("resultCount").textContent=list.length+"টি পণ্য";$("products").innerHTML=list.map(p=>{let r=ratingSummary(p.id);return `<article class="card"><div class="productpic clickable" onclick="showDetails(${p.id})" title="বিস্তারিত দেখুন">${productImage(p)}</div><div class="info"><h3 onclick="showDetails(${p.id})" style="cursor:pointer">${esc(p.name)}</h3><div class="muted">${esc(p.desc||"")}</div><div class="ratingline"><span class="stars">${r.stars}</span><b>${r.count?r.avg.toFixed(1):"নতুন"}</b><span class="muted">(${r.count} রিভিউ)</span></div><div class="price">${money(p.category==="প্র্যাকটিক্যাল খাতা"?planPrices.normal:p.price)}</div><div class="cardactions"><button class="btn small" onclick="${p.category==='প্র্যাকটিক্যাল খাতা'?`showDetails(${p.id})`:`addCart(${p.id})`} ">${p.category==='প্র্যাকটিক্যাল খাতা'?'Plan বেছে নিন':'কার্টে যোগ'}</button><button class="btn secondary small" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div><button class="btn small" style="width:100%;margin-top:7px" onclick="orderNow(${p.id})">অর্ডার করুন →</button><button class="btn ghost small" style="width:100%;margin-top:7px" onclick="showDetails(${p.id})">বিস্তারিত, Sample ও Review</button></div></article>`}).join("")||'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>'}
 function cartKey(id,plan){return String(id)+"|"+(plan||"default")}
 function addCart(id,plan="default"){let key=cartKey(id,plan);cart[key]=(cart[key]||0)+1;persist();updateCounts();alert("কার্টে যোগ হয়েছে");}
 function changeQty(key,d){cart[key]=(cart[key]||0)+d;if(cart[key]<=0)delete cart[key];persist();renderCart();updateCounts()}
